@@ -1,0 +1,1 @@
+{% extends 'crm/base.html' %}{% block content %}<section><h1>{{ title }}</h1><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button>Submit</button></form></section>{% endblock %}

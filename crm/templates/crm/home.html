@@ -1,0 +1,144 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Agency</title>
+    <link rel="stylesheet" href="{% static 'crm/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700;800&family=Oswald:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@6.8.4/swiper-bundle.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="#">
+                <span>C</span>ode<span>A</span>nd<span>C</span>reate
+            </a>
+        </div>
+        <div class="nav-list">
+            <a href="/#home" class="nav-link">Home</a>
+            <a href="/#about-us" class="nav-link">About</a>
+            <a href="/#pricing" class="nav-link">Pricing</a>
+            <a href="/portal/" class="nav-link">Portal</a>
+            <a href="/#contact" class="nav-link">Contact</a>
+        </div>
+    </nav>
+    <!-- End of Navbar -->
+
+    <!-- Menu -->
+    <div class="menu">
+        <div class="line line-1"></div>
+        <div class="line line-2"></div>
+        <div class="line line-3"></div>
+    </div>
+    <!-- End of Menu -->
+    
+    <div class="container">
+        <!-- Section 1 -->
+        <section class="section-1" id="home">
+            <div class="banner">
+                <h1 class="banner-heading">
+                    <span class="heading-1">Business Ideas</span>
+                    <span class="heading-2">Consulting</span>
+                    <span class="heading-3">Digital Marketing</span>
+                    <span class="heading-4">Strategy</span>
+                </h1>
+                <p class="banner-paragraph">Lorem ipsum dolor sit.</p>
+                <button class="banner-btn" onclick="location.href='/portal/'">Client Portal</button>
+            </div>
+        </section>
+        <!-- End of Section 1 -->
+
+        <!-- Section 2 -->
+        <section class="section-2" id="about-us">
+            <h1 class="section-heading">About Us</h1>
+            <div class="section-heading-line"></div>
+            <div class="video-wrapper">
+                <video class="video" src="{% static 'crm/images/about-us-video.mp4' %}"></video>
+                <div class="controls">
+                    <div class="video-bar-wrapper">
+                        <div class="video-bar"></div>
+                    </div>
+                    <div class="buttons">
+                        <button>
+                            <i class="far fa-play-circle"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <p class="section-2-paragraph">
+                <i class="fas fa-quote-left"></i>
+                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Iusto nihil voluptatibus perferendis consectetur cum beatae, possimus deleniti maxime impedit distinctio veritatis ad laboriosam quis dolores adipisci nesciunt voluptate recusandae neque expedita cupiditate. Id, nemo quia enim quaerat natus dicta libero!
+                <i class="fas fa-quote-right"></i>
+            </p>
+        </section>
+        <!-- End of Section 2 -->
+
+        <!-- Section 3 -->
+        <section class="section-3" id="pricing">
+            <h1 class="section-heading">Pricing</h1>
+            <div class="section-heading-line"></div>
+            <div class="swiper-container"><div class="swiper-wrapper">{% for service in services %}<div class="swiper-slide pricing-card"><div class="pricing-card-front"><h1>{{ service.name }}</h1><h3 style="color:white;font-size:2.5rem">INR {{ service.price }}</h3><p style="color:white;font-size:1.6rem;padding:2rem">{{ service.description }}</p><a style="color:white;font-size:2rem" href="{% url 'book' %}">Request service</a></div></div>{% empty %}<p style="color:white;font-size:2rem">No services yet. Run seed_demo.</p>{% endfor %}</div></div>
+</section>
+        <!-- End of Section 3 -->
+
+        <!-- Section 4 -->
+        <section class="section-4" id="contact">
+            <h1 class="section-heading">Contact</h1>
+            <div class="section-heading-line"></div>
+            <div class="contact-wrapper">
+                <div class="contact-details">
+                    <div class="phone">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Phone</h3>
+                        <p>+123 456 789</p>
+                        <p>+987 654 321</p>
+                    </div>
+                    <div class="address">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Address</h3>
+                        <p>Main Street #123</p>
+                        <p>Wall Street #123</p>
+                    </div>
+                    <div class="email">
+                        <i class="far fa-envelope"></i>
+                        <h3>Email</h3>
+                        <p>support@gmail.com</p>
+                        <p>sales@gmail.com</p>
+                    </div>
+                </div>
+                <h1>Get in Touch</h1>
+                <form class="contact-form" method="post">{% csrf_token %}{{ form.errors }}{% for message in messages %}<p style="color:white;font-size:2rem">{{ message }}</p>{% endfor %}
+                    <input type="text" name="name" required placeholder="Your Name">
+                    <input type="email" name="email" required placeholder="Your Email">
+                    <textarea name="message" required placeholder="Your Message"></textarea>
+                    <input type="submit" value="Send Message">
+                </form>
+            </div>
+        </section>
+        <!-- End of Section 4 -->
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-nav">
+                <a href="#home">Home</a>
+                <a href="#about-us">About Us</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p class="copyright">
+                Copyright &copy; CodeAndCreate All Rights Reserved
+            </p>
+        </footer>
+        <!-- End of Footer -->
+    </div>
+
+    <script src="https://unpkg.com/swiper@6.8.4/swiper-bundle.js"></script>
+    <script src="{% static 'crm/script.js' %}"></script>
+</body>
+</html>
